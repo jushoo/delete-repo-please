@@ -1,6 +1,6 @@
 "use server";
 
-import { auth, signOut } from "@/auth";
+import { auth } from "@/auth";
 import { Octokit } from "octokit";
 
 export async function getRepoList() {
