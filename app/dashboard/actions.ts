@@ -10,8 +10,6 @@ export async function getRepoList() {
     throw new Error("Unauthorized");
   }
 
-  console.log(session?.accessToken);
-
   const octokit = new Octokit({
     auth: session.accessToken,
   });
