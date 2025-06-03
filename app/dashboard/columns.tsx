@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ColumnDef } from "@tanstack/react-table";
 
@@ -10,6 +11,7 @@ export type Repo = {
   description: string;
   createdAt: string;
   updatedAt: string;
+  owner: string;
 };
 
 export const columns: ColumnDef<Repo>[] = [
@@ -37,6 +39,7 @@ export const columns: ColumnDef<Repo>[] = [
     accessorKey: "name",
     header: "Name",
   },
+
   {
     accessorKey: "description",
     header: "Description",
@@ -44,6 +47,14 @@ export const columns: ColumnDef<Repo>[] = [
   {
     accessorKey: "isPrivate",
     header: "Private",
+    cell: ({ row }) => (
+      <Badge
+        variant={row.original.isPrivate ? "secondary" : "outline"}
+        className="capitalize"
+      >
+        {row.original.isPrivate ? "Private" : "Public"}
+      </Badge>
+    ),
   },
   {
     accessorKey: "createdAt",

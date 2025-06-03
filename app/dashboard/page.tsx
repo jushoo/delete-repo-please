@@ -1,9 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { auth, signOut } from "@/auth";
-import { getRepoList } from "./actions";
+import { deleteRepos, getRepoList } from "./actions";
 import { redirect } from "next/navigation";
 import { columns, Repo } from "./columns";
 import { DataTable } from "./data-table";
+
+// const res = await fetch("http://localhost:3000/api/repos");
+// const data = await res.json();
+// console.log("Data fetched:", data);
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -13,18 +17,6 @@ export default async function DashboardPage() {
   }
 
   const repoData = await getRepoList();
-
-  const repos = repoData.map(
-    (repo) =>
-      ({
-        id: repo.id,
-        name: repo.name,
-        isPrivate: repo.private,
-        description: repo.description || "No description provided",
-        createdAt: new Date(repo.createdAt!).toLocaleDateString(),
-        updatedAt: new Date(repo.lastUpdatedAt!).toLocaleDateString(),
-      } as Repo)
-  );
 
   return (
     <div className="flex flex-col gap-4 h-full w-full items-center justify-center">
@@ -40,7 +32,8 @@ export default async function DashboardPage() {
       >
         <Button type="submit">Logout</Button>
       </form>
-      <DataTable columns={columns} data={repos} />
+
+      <DataTable columns={columns} data={repoData} deleteAction={deleteRepos} />
     </div>
   );
 }
