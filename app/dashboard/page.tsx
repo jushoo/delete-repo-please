@@ -2,12 +2,8 @@ import { Button } from "@/components/ui/button";
 import { auth, signOut } from "@/auth";
 import { deleteRepos, getRepoList } from "./actions";
 import { redirect } from "next/navigation";
-import { columns, Repo } from "./columns";
+import { columns } from "./columns";
 import { DataTable } from "./data-table";
-
-// const res = await fetch("http://localhost:3000/api/repos");
-// const data = await res.json();
-// console.log("Data fetched:", data);
 
 export default async function DashboardPage() {
   const session = await auth();
