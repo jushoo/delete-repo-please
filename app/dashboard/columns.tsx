@@ -3,6 +3,11 @@
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ColumnDef } from "@tanstack/react-table";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export type Repo = {
   id: number;
@@ -43,6 +48,23 @@ export const columns: ColumnDef<Repo>[] = [
   {
     accessorKey: "description",
     header: "Description",
+    cell: ({ row }) => {
+      const description = row.original.description;
+      if (!description) return null;
+
+      return (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span className="block max-w-[300px] truncate cursor-help">
+              {description}
+            </span>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p className="max-w-md">{description}</p>
+          </TooltipContent>
+        </Tooltip>
+      );
+    },
   },
   {
     accessorKey: "isPrivate",
@@ -59,9 +81,25 @@ export const columns: ColumnDef<Repo>[] = [
   {
     accessorKey: "createdAt",
     header: "Created At",
+    cell: ({ row }) => {
+      const date = new Date(row.original.createdAt);
+      return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    },
   },
   {
     accessorKey: "updatedAt",
     header: "Updated At",
+    cell: ({ row }) => {
+      const date = new Date(row.original.updatedAt);
+      return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    },
   },
 ];
